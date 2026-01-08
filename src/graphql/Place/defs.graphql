@@ -1,0 +1,19 @@
+enum PlaceType {
+  Continent
+  Region
+  City
+  Volcano
+}
+
+type Place {
+  id: Int
+  name: String
+  type: PlaceType
+  description: String
+  parentPlace: Place
+}
+
+extend type Query {
+  place(name: String, id: Int): Place
+  places: [Place]
+}

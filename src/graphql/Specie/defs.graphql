@@ -1,0 +1,18 @@
+enum SpecieType {
+  Elf
+  Dwarf
+  Hobbit
+  Human
+  Wizard
+}
+
+type Specie {
+  id: Int
+  name: SpecieType
+  description: String
+}
+
+extend type Query {
+  specie(name: String, id: Int): Specie
+  species: [Specie]
+}

@@ -1,0 +1,22 @@
+type Affiliation {
+  name: String
+  description: String
+}
+
+type Character {
+  id: Int
+  name: String
+  birthPlace: Place
+  specie: Specie
+  affiliations: [Affiliation]
+  description: String
+}
+
+extend type Query {
+  character(name: String, id: Int): Character
+  characters(specie: SpecieType): [Character]
+}
+
+extend type Mutation {
+  character(name: String): Boolean
+}
